@@ -1,0 +1,37 @@
+{% load static %}
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="{% url 'core:home' %}">
+      <img
+        class="nav-logo"
+        src="{% static 'images/anure-cultures-emblem.png' %}"
+        alt="Anure Cultures"
+        width="42"
+        height="42"
+      />
+      <span class="brand-text">
+        <span class="brand-name">Anure Cultures</span>
+        <span class="brand-tag">Fashion and Style</span>
+      </span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      id="navToggle"
+    >
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="nav-cta">
+        <a class="btn btn-primary" href="#contact">Book a Fitting</a>
+      </li>
+    </ul>
+  </nav>
+</header>

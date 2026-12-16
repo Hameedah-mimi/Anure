@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ brand.name }}{% endblock %}</title>
+    <meta
+      name="description"
+      content="{{ brand.tagline }} — Bespoke fashion design and tailoring in Manchester."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {% load static %}
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'images/anure-cultures-emblem.png' %}"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="{% static 'images/anure-cultures-emblem.png' %}"
+    />
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    {% include 'includes/nav.html' %} {% if messages %}
+    <div class="flash-wrap" id="flash">
+      {% for message in messages %}
+      <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <main>{% block content %}{% endblock %}</main>
+    {% include 'includes/footer.html' %}
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

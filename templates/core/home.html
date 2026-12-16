@@ -1,0 +1,501 @@
+{% extends 'base.html' %} {% load static %} {% block title %}{{ brand.name }} |
+Bespoke Tailoring Manchester{% endblock %} {% block content %} {# ── HERO ── #}
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Bespoke fashion · Manchester</p>
+      <h1>Anure Cultures<br /><em>Fashion and Style</em></h1>
+      <p class="lead">{{ brand.tagline }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Contact the Designer</a>
+        <a class="btn btn-ghost" href="#specialties">Explore Specialties</a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="orbit orbit-1">
+        <div class="portrait-frame tilt-card">
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80"
+            alt=""
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800'
+            "
+          />
+        </div>
+      </div>
+      <div class="orbit orbit-2">
+        <div class="portrait-frame tilt-card small">
+          <img
+            src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80"
+            alt=""
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600'
+            "
+          />
+        </div>
+      </div>
+      <div class="orbit orbit-3">
+        <div class="portrait-frame tilt-card small">
+          <img
+            src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&q=80"
+            alt=""
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600'
+            "
+          />
+        </div>
+      </div>
+      <div class="hero-glow"></div>
+    </div>
+  </div>
+</section>
+
+{# ── SPECIALTIES ── #}
+<section class="section" id="specialties">
+  <div class="section-head reveal">
+    <p class="eyebrow">What we craft</p>
+    <h2>Specialties</h2>
+    <p class="section-sub">
+      From English formalwear to South-South couture and precise alterations —
+      each piece shaped to you.
+    </p>
+  </div>
+  <div class="specialty-grid">
+    {% for item in specialties %}
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">{{ item.icon|safe }}</div>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.blurb }}</p>
+    </article>
+    {% empty %}
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M6 3h12v4H6zM8 7v14M16 7v14M4 21h16" />
+        </svg>
+      </div>
+      <h3>English and Native Attire</h3>
+      <p>
+        Bespoke menswear, tuxedos, senator and kaftan outfits, and formal wear.
+      </p>
+    </article>
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-2a6 6 0 0112 0v2" />
+        </svg>
+      </div>
+      <h3>South-South Attire</h3>
+      <p>
+        Refined South-South styles for men and ladies, tailored to occasion.
+      </p>
+    </article>
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+      </div>
+      <h3>Iro and Buba</h3>
+      <p>Classic wrapper and buba ensembles with careful fit and finish.</p>
+    </article>
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M8 4h8l2 6H6l2-6zM6 10v10h12V10" />
+        </svg>
+      </div>
+      <h3>Custom Trousers and Shirts</h3>
+      <p>Made-to-measure shirts and trousers for daily wear and formal sets.</p>
+    </article>
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" />
+        </svg>
+      </div>
+      <h3>Tailored Blouses and Skirts</h3>
+      <p>Elegant blouses and skirts cut for proportion and comfort.</p>
+    </article>
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M12 2v4M8 6h8l2 14H6L8 6z" />
+        </svg>
+      </div>
+      <h3>Luxury Dress Gowns</h3>
+      <p>Evening couture and statement gowns for formal occasions.</p>
+    </article>
+    <article class="specialty-card tilt-card reveal">
+      <div class="specialty-icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M6 3l6 6 6-6M9 9v12M15 9v12" />
+        </svg>
+      </div>
+      <h3>Expert Alterations</h3>
+      <p>Precise alterations on any outfit — fit refined to the last stitch.</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{# ── LOOKBOOK ── #}
+<section class="section section-alt" id="lookbook">
+  <div class="section-head reveal">
+    <p class="eyebrow">Craftsmanship</p>
+    <h2>Lookbook</h2>
+    <p class="section-sub">
+      A selection of formal, native, and couture work — structure, drape, and
+      finish.
+    </p>
+  </div>
+  <div class="lookbook-grid">
+    {# 1 — English formalwear (tall) #}
+    <figure class="look look-tall tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/736x/ec/34/de/ec34dec2215ae07426ccaa7535f158d8.jpg"
+        alt="English formalwear — tailored suit"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/736x/ec/34/de/ec34dec2215ae07426ccaa7535f158d8.jpg'
+        "
+      />
+      <figcaption>English formalwear</figcaption>
+    </figure>
+
+    {# 2 — Evening couture #}
+    <figure class="look tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/1200x/33/df/d0/33dfd082c13a08b1408140fb009c3347.jpg"
+        alt="Evening couture gown"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/1200x/33/df/d0/33dfd082c13a08b1408140fb009c3347.jpg'
+        "
+      />
+      <figcaption>Evening couture</figcaption>
+    </figure>
+
+    {# 3 — Native / African formal attire #}
+    <figure class="look tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/736x/f9/42/28/f94228a226be3fc19d6efa2ccdf509fb.jpg"
+        alt="Native couture attire"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/736x/f9/42/28/f94228a226be3fc19d6efa2ccdf509fb.jpg'
+        "
+      />
+      <figcaption>Native couture</figcaption>
+    </figure>
+
+    {# 4 — Bespoke menswear (wide) #}
+    <figure class="look look-wide tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/736x/28/98/4d/28984db07da0a1ee618012c99c88908c.jpg"
+        alt="Bespoke menswear detail"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/736x/28/98/4d/28984db07da0a1ee618012c99c88908c.jpg'
+        "
+      />
+      <figcaption>Bespoke menswear</figcaption>
+    </figure>
+
+    {# 5 — Luxury dress gown #}
+    <figure class="look tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/1200x/dc/06/d4/dc06d40553818b0eb5662811de15c653.jpg"
+        alt="Luxury dress gown"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/1200x/dc/06/d4/dc06d40553818b0eb5662811de15c653.jpg'
+        "
+      />
+      <figcaption>Luxury dress gowns</figcaption>
+    </figure>
+
+    {# 6 — Tailored blouse & skirt #}
+    <figure class="look tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/1200x/57/38/92/57389214d59e610d364da9da9ca8e6a5.jpg"
+        alt="Tailored blouse and skirt"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/1200x/57/38/92/57389214d59e610d364da9da9ca8e6a5.jpg'
+        "
+      />
+      <figcaption>Blouses and skirts</figcaption>
+    </figure>
+
+    {# 7 — Custom trousers & shirts #}
+    <figure class="look tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/736x/f8/6d/d3/f86dd347b16bf68fa95e47175b3bd9bf.jpg"
+        alt="Custom shirt and trousers"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/736x/f8/6d/d3/f86dd347b16bf68fa95e47175b3bd9bf.jpg'
+        "
+      />
+      <figcaption>Trousers and shirts</figcaption>
+    </figure>
+
+    {# 8 — South-South / formal native style #}
+    <figure class="look tilt-card reveal">
+      <img
+        src="https://i.pinimg.com/736x/6b/5f/50/6b5f50623ef98ee6b4b1e12bc4dc3ef8.jpg"
+        alt="South-South formal attire"
+        onerror="
+          this.src =
+            'https://i.pinimg.com/736x/6b/5f/50/6b5f50623ef98ee6b4b1e12bc4dc3ef8.jpg'
+        "
+      />
+      <figcaption>South-South attire</figcaption>
+    </figure>
+  </div>
+</section>
+
+{# ── ABOUT ── #}
+<section class="section" id="about">
+  <div class="about-grid reveal">
+    <div class="about-visual">
+      <div class="portrait-frame tilt-card">
+        <img
+          src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80"
+          alt="Tailoring workshop"
+          onerror="
+            this.src =
+              'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800'
+          "
+        />
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">The atelier</p>
+      <h2>Shape, not just cloth</h2>
+      <p>
+        Anure Cultures Fashion and Style is a bespoke design and tailoring house
+        based in Middleton, Manchester. We work with English formalwear, native
+        and South-South attire, and contemporary cuts — always with the aim of
+        bringing your shape out of the garment.
+      </p>
+      <ul class="checklist">
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          Made-to-measure fittings
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          English, native and South-South styles
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          Alterations on any outfit
+        </li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">Book a Fitting</a>
+    </div>
+  </div>
+</section>
+
+{# ── CONTACT ── #}
+<section class="section section-alt" id="contact">
+  <div class="section-head reveal">
+    <p class="eyebrow">Enquiries</p>
+    <h2>Contact the designer</h2>
+    <p class="section-sub">
+      Share your outfit idea, fabric preference, or alteration need. We respond
+      as soon as possible.
+    </p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <h3>Studio details</h3>
+      <ul class="contact-list">
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <div>
+            <strong>Address</strong>
+            <span>{{ brand.address_line }}</span>
+            <span>{{ brand.postcode }}</span>
+          </div>
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M22 16.9v2a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 013.1 3.2 2 2 0 015 1h2a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 8.9a16 16 0 006 6l1.5-1a2 2 0 012.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0122 16.9z"
+            />
+          </svg>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:{{ brand.phone_tel }}">{{ brand.phone }}</a>
+          </div>
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M4 6h16v12H4z" />
+            <path d="M4 7l8 6 8-6" />
+          </svg>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>
+          </div>
+        </li>
+      </ul>
+      <div class="map-wrap">
+        <iframe
+          title="Map — 211 Windermere Road, Middleton, Manchester"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=211%20Windermere%20Road%2C%20Middleton%2C%20Manchester%20M24%205PX&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        >
+        </iframe>
+      </div>
+    </div>
+
+    <form
+      class="contact-form reveal"
+      method="post"
+      action="{% url 'core:contact_submit' %}"
+      novalidate
+    >
+      {% csrf_token %}
+      <h3>Send an enquiry</h3>
+      {% if form.non_field_errors %}
+      <div class="form-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_name">{{ form.name.label }}</label>
+        {{ form.name }} {{ form.name.errors }}
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="id_email">{{ form.email.label }}</label>
+          {{ form.email }} {{ form.email.errors }}
+        </div>
+        <div class="field">
+          <label for="id_phone">{{ form.phone.label }}</label>
+          {{ form.phone }} {{ form.phone.errors }}
+        </div>
+      </div>
+      <div class="field">
+        <label for="id_service">{{ form.service.label }}</label>
+        {{ form.service }} {{ form.service.errors }}
+      </div>
+      <div class="field">
+        <label for="id_message">{{ form.message.label }}</label>
+        {{ form.message }} {{ form.message.errors }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">
+        Send message
+      </button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
